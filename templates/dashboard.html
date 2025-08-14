@@ -1,0 +1,103 @@
+{% extends "base.html" %} {% block content %}
+<h2>Your Tasks</h2>
+<ul class="list-group">
+  {% for task in my_tasks %}
+  <li class="list-group-item">
+    <strong>{{ task.title }}</strong> - {{ task.status }}
+    <a
+      href="{{ url_for('edit_task', task_id=task.id) }}"
+      class="btn btn-sm btn-warning float-end mx-1"
+      >Edit</a
+    >
+    <a
+      href="{{ url_for('delete_task', task_id=task.id) }}"
+      class="btn btn-sm btn-danger float-end"
+      >Delete</a
+    >
+  </li>
+  {% endfor %}
+</ul>
+
+<nav aria-label="My Tasks pagination">
+  <ul class="pagination">
+    {% if my_tasks_pagination.has_prev %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=my_tasks_pagination.prev_num, shared_page=shared_tasks_pagination.page) }}"
+      >
+        Previous
+      </a>
+    </li>
+    {% endif %} {% for p in my_tasks_pagination.iter_pages() %} {% if p %}
+    <li
+      class="page-item {% if p == my_tasks_pagination.page %}active{% endif %}"
+    >
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=p, shared_page=shared_tasks_pagination.page) }}"
+      >
+        {{ p }}
+      </a>
+    </li>
+    {% else %}
+    <li class="page-item disabled"><span class="page-link">…</span></li>
+    {% endif %} {% endfor %} {% if my_tasks_pagination.has_next %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=my_tasks_pagination.next_num, shared_page=shared_tasks_pagination.page) }}"
+      >
+        Next
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+
+<h4 class="mt-4">Tasks Shared With You</h4>
+<ul class="list-group">
+  {% for task in shared_tasks %}
+  <li class="list-group-item">
+    <strong>{{ task.title }}</strong> - {{ task.status }}
+  </li>
+  {% endfor %}
+</ul>
+
+<nav aria-label="Shared Tasks pagination">
+  <ul class="pagination">
+    {% if shared_tasks_pagination.has_prev %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=my_tasks_pagination.page, shared_page=shared_tasks_pagination.prev_num) }}"
+      >
+        Previous
+      </a>
+    </li>
+    {% endif %} {% for p in shared_tasks_pagination.iter_pages() %} {% if p %}
+    <li
+      class="page-item {% if p == shared_tasks_pagination.page %}active{% endif %}"
+    >
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=my_tasks_pagination.page, shared_page=p) }}"
+      >
+        {{ p }}
+      </a>
+    </li>
+    {% else %}
+    <li class="page-item disabled"><span class="page-link">…</span></li>
+    {% endif %} {% endfor %} {% if shared_tasks_pagination.has_next %}
+    <li class="page-item">
+      <a
+        class="page-link"
+        href="{{ url_for('dashboard', my_page=my_tasks_pagination.page, shared_page=shared_tasks_pagination.next_num) }}"
+      >
+        Next
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
